@@ -32,20 +32,50 @@ function cleanWebsiteUrl(rawUrl) {
     }
 }
 
-function parseRating(text) {
-    if (!text) return null;
-    const match = text.match(/\b([0-5](?:\.\d{1,2})?)\b/);
-    if (!match) return null;
-    const value = Number.parseFloat(match[1]);
-    return Number.isFinite(value) && value <= 5 ? value : null;
-}
+function parseRatingAndReviews(ratingRaw, reviewsRaw, cardText) {
+    const combinedRegex = /\b([0-5]\.\d)(?:\s*[·•|/|-]?\s*)(\d{1,5})\s*reviews?\b/i;
 
-function parseReviewsCount(text) {
-    if (!text) return null;
-    const match = text.replace(/,/g, '').match(/(\d+)\s*reviews?/i) || text.replace(/,/g, '').match(/(\d+)/);
-    if (!match) return null;
-    const value = Number.parseInt(match[1], 10);
-    return Number.isFinite(value) ? value : null;
+    for (const source of [reviewsRaw, ratingRaw, cardText]) {
+        if (!source) continue;
+        const normalized = String(source).replace(/,/g, '');
+        const match = normalized.match(combinedRegex);
+        if (match) {
+            const rating = Number.parseFloat(match[1]);
+            const reviewsCount = Number.parseInt(match[2], 10);
+            if (Number.isFinite(rating) && rating <= 5 && Number.isFinite(reviewsCount)) {
+                return { rating, reviewsCount };
+            }
+        }
+    }
+
+    let rating = null;
+    for (const source of [ratingRaw, reviewsRaw, cardText]) {
+        if (!source) continue;
+        const match = String(source).match(/\b([0-5]\.\d)\b/);
+        if (match) {
+            const value = Number.parseFloat(match[1]);
+            if (Number.isFinite(value) && value <= 5) {
+                rating = value;
+                break;
+            }
+        }
+    }
+
+    let reviewsCount = null;
+    for (const source of [reviewsRaw, ratingRaw, cardText]) {
+        if (!source) continue;
+        const normalized = String(source).replace(/,/g, '');
+        const match = normalized.match(/\b(\d{1,5})\s*reviews?\b/i);
+        if (match) {
+            const value = Number.parseInt(match[1], 10);
+            if (Number.isFinite(value)) {
+                reviewsCount = value;
+                break;
+            }
+        }
+    }
+
+    return { rating, reviewsCount };
 }
 
 function parseFoundedYear(text) {
@@ -185,11 +215,12 @@ function extractCardsFromDom($, sourceUrl, jsonLdMap) {
         });
 
         const tagline = cleanText($card.find('.firm-short-description, .firm-description, p').first().text());
+        const { rating, reviewsCount } = parseRatingAndReviews(ratingText, reviewsText, cardText);
 
         results.push({
             companyName,
-            rating: parseRating(ratingText) ?? ld.rating ?? null,
-            reviewsCount: parseReviewsCount(reviewsText) ?? ld.reviewsCount ?? null,
+            rating: rating ?? ld.rating ?? null,
+            reviewsCount: reviewsCount ?? ld.reviewsCount ?? null,
             hourlyRate: parseHourlyRate(rateText) ?? parseHourlyRate(cardText),
             teamSize: parseTeamSize(sizeText) ?? parseTeamSize(cardText),
             foundedYear: parseFoundedYear(foundedText) ?? parseFoundedYear(cardText),
