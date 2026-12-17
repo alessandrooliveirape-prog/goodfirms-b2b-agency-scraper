@@ -1,0 +1,73 @@
+{
+  "title": "GoodFirms B2B Agency Scraper Input",
+  "description": "Configure one or more GoodFirms.co directory URLs and optional lead filters. Built for Pay-Per-Event billing and MCP AI agents.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "GoodFirms Directory URLs",
+      "type": "array",
+      "description": "One or more GoodFirms.co directory or filtered listing URLs to scrape (e.g., Software Development, Web Development, Digital Marketing, AI Companies).",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.goodfirms.co/directory/languages/top-software-development-companies"
+        }
+      ],
+      "default": [
+        {
+          "url": "https://www.goodfirms.co/directory/languages/top-software-development-companies"
+        }
+      ]
+    },
+    "maxItems": {
+      "title": "Max Agencies to Extract",
+      "type": "integer",
+      "description": "Maximum number of unique B2B agency records to save. The run stops cleanly as soon as this limit is reached.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxPages": {
+      "title": "Max Directory Pages per Start URL",
+      "type": "integer",
+      "description": "Maximum number of paginated directory pages to crawl per starting URL.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "minRating": {
+      "title": "Minimum Star Rating (Optional)",
+      "type": "number",
+      "description": "Keep only agencies with a rating greater than or equal to this value (0 to 5). Leave at 0 to include all agencies.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "locationFilter": {
+      "title": "Location Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against the agency HQ location (e.g., 'United States', 'New York', 'Dallas', 'United Kingdom'). Leave empty for all locations.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includeAiToolsOnly": {
+      "title": "Only Agencies Listing AI Tools",
+      "type": "boolean",
+      "description": "When enabled, saves only agencies that explicitly disclose AI tools (e.g., Claude, Cursor, ChatGPT, GitHub Copilot) on their GoodFirms card.",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy configuration. Datacenter proxies are recommended first to keep compute and proxy costs low.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      }
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

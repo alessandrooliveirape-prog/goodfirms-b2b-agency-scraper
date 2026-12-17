@@ -1,0 +1,162 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "companyName": {
+        "type": "string",
+        "title": "Company Name"
+      },
+      "rating": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Rating"
+      },
+      "reviewsCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Reviews"
+      },
+      "hourlyRate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Hourly Rate"
+      },
+      "teamSize": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Team Size"
+      },
+      "foundedYear": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Founded"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location"
+      },
+      "aiTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "AI Tools"
+      },
+      "websiteUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Website"
+      },
+      "profileUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "GoodFirms Profile"
+      },
+      "tagline": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Summary"
+      },
+      "highlights": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Why Highlights"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source Page"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "B2B Agency Leads Overview",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "rating",
+          "reviewsCount",
+          "hourlyRate",
+          "teamSize",
+          "location",
+          "foundedYear",
+          "aiTools",
+          "websiteUrl",
+          "profileUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewsCount": {
+            "label": "Reviews",
+            "format": "number"
+          },
+          "hourlyRate": {
+            "label": "Hourly Rate",
+            "format": "text"
+          },
+          "teamSize": {
+            "label": "Team Size",
+            "format": "text"
+          },
+          "location": {
+            "label": "HQ Location",
+            "format": "text"
+          },
+          "foundedYear": {
+            "label": "Founded",
+            "format": "number"
+          },
+          "aiTools": {
+            "label": "AI Tools",
+            "format": "array"
+          },
+          "websiteUrl": {
+            "label": "Website",
+            "format": "link"
+          },
+          "profileUrl": {
+            "label": "GoodFirms Profile",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

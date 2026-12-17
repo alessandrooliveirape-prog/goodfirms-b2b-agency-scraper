@@ -1,0 +1,16 @@
+{
+  "name": "goodfirms-b2b-agency-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast HTTP-only Apify Actor to extract structured B2B agency leads, pricing, team size, ratings, and AI tools from GoodFirms.co (MCP & Pay-Per-Event ready).",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "crawlee": "^3.12.0"
+  },
+  "scripts": {
+    "start": "node src/main.js"
+  }
+}

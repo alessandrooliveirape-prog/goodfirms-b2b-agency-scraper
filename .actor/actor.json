@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "goodfirms-b2b-agency-scraper",
+  "title": "GoodFirms B2B Agency & Leads Scraper (MCP Ready)",
+  "description": "Extract structured B2B agency leads from GoodFirms.co directories: ratings, verified reviews, hourly rates, team size, HQ location, website URLs, AI tools stack, and profile links. Fast HTTP-only stack built for B2B lead gen, n8n, and MCP AI agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-crawlee-cheerio"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile"
+}
