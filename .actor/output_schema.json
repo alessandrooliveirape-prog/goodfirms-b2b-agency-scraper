@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GoodFirms B2B Agency Leads Output",
+  "description": "Structured B2B agency leads extracted from GoodFirms.co directories, stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "B2B Agency Leads",
+      "description": "Dataset items containing extracted GoodFirms agencies (ratings, reviews, hourly rates, team size, HQ location, AI tools, and website URLs).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
